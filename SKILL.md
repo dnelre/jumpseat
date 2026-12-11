@@ -201,6 +201,10 @@ No organization-specific settings are built in; ask the user for environment-spe
 Applying a changed override may recreate the container and disconnect active RDP sessions, so ask before doing so
 if a session is open. The port is bound to `127.0.0.1` only.
 
+A site with an internal CA fails with `SEC_ERROR_UNKNOWN_ISSUER` (curl: `unable to get local issuer certificate`).
+Put the root CA PEM files as `*.crt` in `docker/ca-certificates/` (git-ignored; the host's are often in
+`/usr/local/share/ca-certificates/`) and run `jumpseat.py up`; Firefox and curl then trust them.
+
 ## Files
 
 - [docker/Dockerfile](./docker/Dockerfile), [docker/start.sh](./docker/start.sh), [docker/compose.yaml](./docker/compose.yaml): the image and how it runs.

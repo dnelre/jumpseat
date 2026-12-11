@@ -91,6 +91,13 @@ The override can also set DNS servers, extra hosts or mounts using Docker Compos
 settings are built in. `jumpseat.py up` loads it automatically. Applying a changed override may recreate the container
 and disconnect active RDP sessions.
 
+### Internal CAs
+
+To reach sites signed by an internal CA, put its root certificates as PEM files named `*.crt` in
+[docker/ca-certificates/](docker/ca-certificates/) (git-ignored) and run `jumpseat.py up`. They are added to the
+image's system store, which Firefox, curl and the other tools use. On Ubuntu/WSL the host's own are in
+`/usr/local/share/ca-certificates/`.
+
 ### Dark mode
 
 The desktop starts light, because the agent's OCR reads dark-on-light text best. For dark mode, choose
