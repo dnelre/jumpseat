@@ -3,6 +3,22 @@
     "OverrideFirstRunPage": "",
     "OverridePostUpdatePage": "",
     "DontCheckDefaultBrowser": true,
+    "Handlers": {
+      "mimeTypes": {
+        "application/x-rdp": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [{ "name": "Remote desktop", "path": "/usr/local/bin/open-rdp" }]
+        }
+      },
+      "extensions": {
+        "rdp": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [{ "name": "Remote desktop", "path": "/usr/local/bin/open-rdp" }]
+        }
+      }
+    },
     "SecurityDevices": {
       "Add": {
         "System trust store": "/usr/local/lib/p11-kit-trust.so"

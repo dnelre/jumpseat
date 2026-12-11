@@ -1,0 +1,8 @@
+#!/bin/sh
+# Firefox's handler for .rdp downloads (firefox-policies.json). Files without CredSSP, such as CyberArk PSM
+# connections, run in xfreerdp3 (Remmina does not start their RemoteApp) at the screen size instead of the file's.
+set -eu
+if tr -d '\r' < "$1" | grep -qix 'enablecredsspsupport:i:0'; then
+  exec xfreerdp3 "$1" "/size:$(xdotool getdisplaygeometry | tr ' ' x)" /p: +clipboard > /tmp/open-rdp.log 2>&1
+fi
+exec remmina -c "$1"

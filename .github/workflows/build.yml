@@ -38,7 +38,7 @@ jobs:
           docker run --rm -v "$PWD:/workspace:ro" mcr.microsoft.com/powershell:7.4-ubuntu-22.04 \
             pwsh -NoLogo -NoProfile -File /workspace/scripts/test_powershell.ps1
       - name: Check start scripts
-        run: bash -n docker/start.sh && sh -n docker/start.d/*.sh docker/bwrap && bash -n scripts/ghcr-cleanup.sh
+        run: bash -n docker/start.sh && sh -n docker/start.d/*.sh docker/bwrap docker/open-rdp && bash -n scripts/ghcr-cleanup.sh
       - name: Build image
         run: docker compose -f docker/compose.yaml build
       # A green build does not mean the desktop works: start it and look for XFCE, Remmina and noVNC

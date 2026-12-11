@@ -68,6 +68,13 @@ Scripts and logs persist; they can contain sensitive data. No guarantee of zero 
 Without an approved runner, use the GUI/copy/OCR workflow. RDP is the only route to the server:
 do not look for LDAP, WinRM, SSH or another connection around it.
 
+### CyberArk PSM
+
+Connect in PVWA in the desktop's Firefox opens the downloaded `.rdp` through `open-rdp` in `xfreerdp3` (not Remmina),
+sized to the screen. Its PSM token is one-time: if the session fails, the user must click Connect again. Never change
+the file's user name. Errors: `docker exec jumpseat cat /tmp/open-rdp.log`. A session too small for the screen means
+the screen was resized after it started; reconnect.
+
 ### A browser inside the RDP session
 
 Only pixels and the keyboard are available there (no `page`/`js`), so drive it with the keyboard:
