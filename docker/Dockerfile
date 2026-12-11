@@ -15,7 +15,7 @@ RUN apt-get update \
       tigervnc-standalone-server tigervnc-tools \
       novnc websockify \
       remmina remmina-plugin-rdp remmina-plugin-vnc freerdp3-x11 \
-      ca-certificates tini \
+      ca-certificates p11-kit-modules tini \
       iputils-ping iputils-tracepath traceroute mtr-tiny bind9-dnsutils iproute2 \
       netcat-openbsd telnet curl wget openssh-client \
       nano less \
@@ -52,6 +52,14 @@ ARG FIREFOX_ACCEPT_TERMS=0
 RUN if [ "${FIREFOX_ACCEPT_TERMS}" = "1" ]; then \
       sed -i 's/"policies": {/"policies": {\n    "SkipTermsOfUse": true,/' /etc/firefox/policies/policies.json; \
     fi
+# Extra root CAs (e.g. an internal CA) from ca-certificates/*.crt go into the system store; Firefox reads that store
+# through p11-kit (SecurityDevices in its policies), so it trusts them too
+COPY ca-certificates/ /tmp/ca-certificates/
+RUN find /tmp/ca-certificates -maxdepth 1 -name '*.crt' -exec cp {} /usr/local/share/ca-certificates/ \; \
+ && rm -rf /tmp/ca-certificates \
+ && update-ca-certificates \
+ && ln -s "$(find /usr/lib -path '*/pkcs11/p11-kit-trust.so' | head -n 1)" /usr/local/lib/p11-kit-trust.so \
+ && test -e /usr/local/lib/p11-kit-trust.so
 COPY --chmod=755 free-windows-shortcuts /usr/local/bin/free-windows-shortcuts
 COPY free-windows-shortcuts.desktop /etc/xdg/autostart/
 

@@ -3,6 +3,11 @@
     "OverrideFirstRunPage": "",
     "OverridePostUpdatePage": "",
     "DontCheckDefaultBrowser": true,
+    "SecurityDevices": {
+      "Add": {
+        "System trust store": "/usr/local/lib/p11-kit-trust.so"
+      }
+    },
     "UserMessaging": {
       "SkipOnboarding": true,
       "WhatsNew": false,
