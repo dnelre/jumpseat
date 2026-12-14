@@ -101,7 +101,7 @@ image's system store, which Firefox, curl and the other tools use. On Ubuntu/WSL
 ### .rdp downloads (CyberArk PSM)
 
 Firefox opens downloaded `.rdp` files with [docker/open-rdp](docker/open-rdp). Files without CredSSP, such as
-CyberArk PSM connections from PVWA, start in `xfreerdp3` sized to the screen below the panel; other files open in Remmina.
+CyberArk PSM connections from PVWA, start in `xfreerdp3` at the screen size (the top panel hides while it runs); other files open in Remmina.
 Keep the file's user name: PSM's one-time token only works with it. Log: `/tmp/open-rdp.log` in the container.
 
 ### Dark mode

@@ -19,7 +19,7 @@ RUN apt-get update \
       iputils-ping iputils-tracepath traceroute mtr-tiny bind9-dnsutils iproute2 \
       netcat-openbsd telnet curl wget openssh-client \
       nano less \
-      xdotool x11-utils imagemagick xclip python3-websockets tesseract-ocr tesseract-ocr-nor \
+      xdotool imagemagick xclip python3-websockets tesseract-ocr tesseract-ocr-nor \
       fonts-noto-color-emoji fonts-liberation \
  && rm -rf /var/lib/apt/lists/* \
  && cp /usr/share/applications/org.remmina.Remmina.desktop /etc/xdg/autostart/ \

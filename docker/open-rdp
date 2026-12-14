@@ -1,10 +1,14 @@
 #!/bin/sh
 # Firefox's handler for .rdp downloads (firefox-policies.json). Files without CredSSP, such as CyberArk PSM
-# connections, run in xfreerdp3 (Remmina does not start their RemoteApp). The session gets the size of the work area
-# below the panel, not the screen: a full-screen app inside PSM's RemoteApp would otherwise reach below the screen.
+# connections, run in xfreerdp3 (Remmina cannot start their RemoteApp) at the screen size. RemoteApp windows must sit
+# where the server puts them, or clicks land off target, so the top panel hides itself while a session runs.
 set -eu
 if tr -d '\r' < "$1" | grep -qix 'enablecredsspsupport:i:0'; then
-  size="$(xprop -root _NET_WORKAREA | awk -F', *' '{print $3 "x" $4}')"
-  exec xfreerdp3 "$1" "/size:${size}" /p: +clipboard > /tmp/open-rdp.log 2>&1
+  autohide=/panels/panel-1/autohide-behavior
+  xfconf-query -c xfce4-panel -p "${autohide}" -n -t uint -s 2 || true
+  sleep 1
+  xfreerdp3 "$1" "/size:$(xdotool getdisplaygeometry | tr ' ' x)" /p: +clipboard > /tmp/open-rdp.log 2>&1 || true
+  pgrep -x xfreerdp3 > /dev/null || xfconf-query -c xfce4-panel -p "${autohide}" -r || true
+  exit 0
 fi
 exec remmina -c "$1"
