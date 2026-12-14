@@ -71,7 +71,7 @@ do not look for LDAP, WinRM, SSH or another connection around it.
 ### CyberArk PSM
 
 Connect in PVWA in the desktop's Firefox opens the downloaded `.rdp` through `open-rdp` in `xfreerdp3` (not Remmina),
-sized to the screen. Its PSM token is one-time: if the session fails, the user must click Connect again. Never change
+sized to the screen below the panel. Its PSM token is one-time: if the session fails, the user must click Connect again. Never change
 the file's user name. Errors: `docker exec jumpseat cat /tmp/open-rdp.log`. A session too small for the screen means
 the screen was resized after it started; reconnect.
 
