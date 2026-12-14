@@ -4,6 +4,9 @@
 # where the server puts them, or clicks land off target, so the top panel hides itself while a session runs.
 set -eu
 if tr -d '\r' < "$1" | grep -qix 'enablecredsspsupport:i:0'; then
+  # Firefox may start the handler twice for one download; PSM's token is one-time, so a second start logs off.
+  mkdir -p /tmp/open-rdp-started
+  mkdir "/tmp/open-rdp-started/$(printf %s "$1" | md5sum | cut -c1-32)" 2>/dev/null || exit 0
   autohide=/panels/panel-1/autohide-behavior
   xfconf-query -c xfce4-panel -p "${autohide}" -n -t uint -s 2 || true
   sleep 1
